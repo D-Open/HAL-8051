@@ -1,0 +1,26 @@
+-std=c11
+-D__SDCC_mcs51
+-D__data=
+-D__idata=
+-D__pdata=
+-D__xdata=
+-D__code=
+-D__bit=_Bool
+-D__reentrant=
+-D__naked=
+-D__interrupt(x)=
+-D__using(x)=
+-D__critical=
+-D__asm__(x)=
+-D__sfr=volatile unsigned char
+-D__sbit=volatile _Bool
+-D__at(x)=
+-Iconfig
+-Iinclude
+-Iboard
+-Iport
+-Iport/common
+-Iport/n76e003
+-Idevice/n76e003
+-Iexamples/core_basic
+-Itests/host

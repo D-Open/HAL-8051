@@ -1,0 +1,4 @@
+build/
+tests/host/out/
+tests/sim/out/
+__pycache__/
