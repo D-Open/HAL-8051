@@ -2,8 +2,8 @@
 #  Nuvoton 8051 HAL - SDCC build
 #
 #  make DEVICE=n76e003 MODEL=small EXAMPLE=core_basic
-#  make all-targets            # every device x memory model (CI check)
-#  make check                  # all-targets + TA check + host tests + s51 sim
+#  make all-targets            # every example x device x memory model (CI check)
+#  make check                  # all-targets + TA/RMW checks + host tests + s51 sim
 #  make clean
 #
 #  Layer isolation is enforced by include paths:
@@ -86,13 +86,16 @@ $(BUILD):
 	mkdir -p $@
 
 # ---- matrix build + verifications -------------------------------------------
+EXAMPLES := $(notdir $(wildcard examples/*))
+
 all-targets:
-	@for d in n76e003 ms51; do for m in small medium large; do \
-	  $(MAKE) --no-print-directory DEVICE=$$d MODEL=$$m EXAMPLE=$(EXAMPLE) || exit 1; \
-	done; done
+	@for e in $(EXAMPLES); do for d in n76e003 ms51; do for m in small medium large; do \
+	  $(MAKE) --no-print-directory DEVICE=$$d MODEL=$$m EXAMPLE=$$e || exit 1; \
+	done; done; done
 
 ta-check: all-targets
 	$(PYTHON) tools/check_ta.py build
+	$(PYTHON) tools/check_rmw.py build
 
 host-test:
 	$(MAKE) --no-print-directory -C tests/host

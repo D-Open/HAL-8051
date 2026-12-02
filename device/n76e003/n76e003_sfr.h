@@ -269,6 +269,25 @@ __sbit __at(0xAF) EA;       /* global interrupt enable                      */
 #define IAPCN_CMD_READ_DID  0x0Cu   /* device ID read                       */
 
 /* ======================================================================== */
+/*  Bit definitions - GPIO module                                           */
+/* ======================================================================== */
+
+/* P2S - P2.0 Setting and Timer0/1 Output Enable (0xB5, both pages) */
+#define P2S_P20UP           0x80u   /* P2.0 pull-up (valid when RPD = 0)    */
+#define P2S_T1OE            0x08u   /* owned by the Timer module            */
+#define P2S_T0OE            0x04u   /* owned by the Timer module            */
+#define P2S_P2S0            0x01u   /* P2.0 Schmitt trigger input           */
+
+/* PICON - Pin Interrupt Control (0xE9) */
+#define PICON_PIT67         0x80u   /* channels 6/7: 1 = edge, 0 = level    */
+#define PICON_PIT45         0x40u   /* channels 4/5                         */
+#define PICON_PIT3          0x20u
+#define PICON_PIT2          0x10u
+#define PICON_PIT1          0x08u
+#define PICON_PIT0          0x04u
+#define PICON_PIPS_Msk      0x03u   /* port routed to the 8 channels        */
+
+/* ======================================================================== */
 /*  Identification                                                          */
 /* ======================================================================== */
 #define N76E003_CID         0xDAu

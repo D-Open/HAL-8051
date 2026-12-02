@@ -40,6 +40,7 @@ switching between N76E003 and MS51 (only `make DEVICE=...` changes).
 | Switching device changes nothing above `port/` | device chosen only by `make DEVICE=...` (picks port/device dirs) |
 | BSP independence | no file references OpenNuvoton; verified by an isolated build |
 | TA write timing | `tools/check_ta.py` on every build (`make check`) |
+| Shared GPIO registers changed by one RMW instruction only | `tools/check_rmw.py` on every build (`make check`) |
 
 ### Port-wide invariants (`port/common/port_nu8051.h`)
 
@@ -47,6 +48,8 @@ switching between N76E003 and MS51 (only `make DEVICE=...` changes).
    ISRs therefore never save/restore `SFRS`.
 2. **TA writes** run with interrupts disabled and use `PORT_TA_WRITE(sfr, val)` (inline asm, 4-clock window
    guaranteed in every memory model).
+3. **Registers shared by several pins or modules** (`Px`, `PxM1/2`, `PxS`, `PxSR`, `P2S`, pin-interrupt registers)
+   are only modified with `ORL/ANL/XRL direct`, never written as a whole (`port_gpio.c`, datasheet 7.5).
 
 ## Naming
 

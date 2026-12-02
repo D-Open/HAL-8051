@@ -21,6 +21,10 @@
  *        MOV TA,#0AAh ; MOV TA,#55h ; MOV sfr,port_ta_val  (4 clocks)
  *    No CPU register is touched, so the asm is transparent to the compiler.
  *    tools/check_ta.py verifies every sequence in the generated assembly.
+ * 3. A register shared by several pins or modules (Px, PxM1/2, PxS, PxSR,
+ *    P2S, PICON/PINEN/PIPEN/PIF) is only modified with one ORL/ANL/XRL
+ *    direct instruction, never written as a whole (datasheet 7.5: RMW reads
+ *    the latch, MOV A,Px reads the pin). tools/check_rmw.py verifies it.
  * ---------------------------------------------------------------------------
  */
 #ifndef PORT_NU8051_H

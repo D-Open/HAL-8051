@@ -2,17 +2,18 @@
  * @file    main.c
  * @brief   Core module test example (runs unchanged on N76E003 and MS51).
  *
- * The GPIO and UART modules do not exist yet, so results are stored in the
- * XRAM structure g_core_test. Inspect it with the debugger (Nu-Link OCD):
+ * Results are stored in the XRAM structure g_core_test. Inspect it with the
+ * debugger (Nu-Link OCD):
  *   - g_core_test.done  == 0xA5   -> all steps executed
  *   - g_core_test.fail  == 0x0000 -> every check passed
  *   - each bit of fail identifies the failing step (TEST_xxx below)
  *
  * Optional hardware checks:
- *   - P1.1 (CLO) outputs FSYS while the clock tests run (needs P1.1 in
- *     output mode - enabled in the GPIO module example).
- *   - the main loop toggles g_core_test.heartbeat every 500 ms; measure
- *     with a breakpoint/timestamp to verify the delay calibration.
+ *   - P1.1 (CLO) outputs FSYS while the clock tests run (P1.1 is set to
+ *     push-pull with the GPIO module).
+ *   - the main loop toggles g_core_test.heartbeat and the board LED every
+ *     500 ms (1 Hz blink); measure the LED period to verify the delay
+ *     calibration.
  */
 #include "board.h"
 
@@ -61,6 +62,7 @@ void main(void)
     check(board_init() == HAL_OK, TEST_INIT);
     check(hal_core_clock_get_hz() == 16000000UL, TEST_INIT);
 
+    (void)hal_gpio_pin_config(HAL_GPIO_P11, HAL_GPIO_MODE_PUSH_PULL);  /* CLO */
     hal_core_clock_set_output(true);
 
     /* ---- HIRC 16.6 MHz ------------------------------------------------- */
@@ -121,5 +123,6 @@ void main(void)
     {
         hal_core_delay_ms(500);
         g_core_test.heartbeat++;
+        board_led_toggle();
     }
 }

@@ -15,9 +15,18 @@
 #include "board_config.h"
 
 /**
- * @brief  Initialise the board: core clock and on-board peripherals.
+ * @brief  Initialise the board: core clock, LED (off) and key input.
  * @return HAL_OK, or the first failing HAL status.
  */
 hal_status_t board_init(void);
+
+/** @brief Switch the LED on (@p on = true) or off. */
+void board_led_set(bool on);
+
+/** @brief Invert the LED state. */
+void board_led_toggle(void);
+
+/** @brief true while the key is pressed (no debouncing). */
+bool board_key_read(void);
 
 #endif /* BOARD_H */

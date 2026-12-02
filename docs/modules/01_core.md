@@ -162,7 +162,7 @@ Build-time configuration (`config/hal_config.h`): `HAL_CFG_PARAM_CHECK`, `HAL_CF
 1. Run `core_basic` on N76E003 and MS51: expect `done == 0xA5`, `fail == 0`,
    `st_24m == HAL_UNSUPPORTED (5)` on N76E003 / `HAL_OK (0)` on MS51.
 2. Measure the `heartbeat` period (500 ms) → validates `DELAY_*_OVH` and the MS51 1T timing assumption.
-3. With P1.1 as output (after the GPIO module) measure CLO: 16.00 / 16.6 / 24 MHz.
+3. Measure CLO on P1.1: 16.00 / 16.6 / 24 MHz (`core_basic` sets P1.1 to push-pull since the GPIO module).
 
 ## 5. Self Review
 

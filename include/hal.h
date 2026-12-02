@@ -10,5 +10,6 @@
 
 #include "hal_def.h"
 #include "hal_core.h"
+#include "hal_gpio.h"
 
 #endif /* HAL_H */

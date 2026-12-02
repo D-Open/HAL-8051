@@ -19,4 +19,24 @@
 #define BOARD_CLOCK_DIV         0u
 #endif
 
+/** LED pin (push-pull output). */
+#ifndef BOARD_LED_PIN
+#define BOARD_LED_PIN           HAL_GPIO_P12
+#endif
+
+/** 1 = LED lights when the pin is low (LED to VDD), 0 = LED to GND. */
+#ifndef BOARD_LED_ACTIVE_LOW
+#define BOARD_LED_ACTIVE_LOW    0
+#endif
+
+/** Key pin: quasi-bidirectional input (internal weak pull-up), Schmitt. */
+#ifndef BOARD_KEY_PIN
+#define BOARD_KEY_PIN           HAL_GPIO_P17
+#endif
+
+/** 1 = key shorts the pin to GND when pressed. */
+#ifndef BOARD_KEY_ACTIVE_LOW
+#define BOARD_KEY_ACTIVE_LOW    1
+#endif
+
 #endif /* BOARD_CONFIG_H */
